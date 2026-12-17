@@ -69,6 +69,10 @@ if ("webkitSpeechRecognition" in window || "SpeechRecognition" in window) {
   rec.onerror = () => micBtn.classList.remove("live");
 }
 
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
 micBtn.addEventListener("click", () => {
   if (!rec) {
     add("diva", "This browser has no speech recognition. Type instead.");

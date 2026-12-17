@@ -3,6 +3,23 @@
 Diva is a Jarvis-style personal assistant: voice-first, calm, and useful.  
 This repository contains the **web console** you can run locally, plus a clear map of what Android actually allows on an **Itel A58 Lite (HiOS / system ~v7.6.0)**.
 
+## Run on the Itel with **no computer**
+
+The **web Diva** can run entirely on the phone:
+
+1. On the Itel, open Chrome or HiBrowser (not a tiny in-app WebView if you can help it).
+2. Go to the GitHub Pages URL after it is enabled, or open `web/index.html` from a host that uses **https**.
+3. Allow **microphone** when asked.
+4. Browser menu → **Add to Home screen** — Diva then looks like an app.
+
+Voice only works on **https** (or localhost). GitHub file preview (`http` / raw) often blocks the mic.
+
+What this phone-only mode **can** do: talk, time/date, local replies, home-screen icon, some offline cache.
+
+What it **cannot** do without the Android APK (and that APK **cannot** be compiled on the Itel itself): contacts, calls, SMS, files, Accessibility, background HiOS service.
+
+So: **yes for the assistant in the browser. No for a full native install with no PC and no cloud builder.**
+
 ## Android companion (skeleton)
 
 Kotlin app in `android/` (`com.onionai.diva`). Open that folder in **Android Studio** on a PC, plug the Itel with USB debugging, and Run.
