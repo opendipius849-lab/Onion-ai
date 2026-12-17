@@ -3,6 +3,13 @@
 Diva is a Jarvis-style personal assistant: voice-first, calm, and useful.  
 This repository contains the **web console** you can run locally, plus a clear map of what Android actually allows on an **Itel A58 Lite (HiOS / system ~v7.6.0)**.
 
+## Android companion (skeleton)
+
+Kotlin app in `android/` (`com.onionai.diva`). Open that folder in **Android Studio** on a PC, plug the Itel with USB debugging, and Run.
+
+On the phone after install: tap **Grant**, then HiOS **unrestricted battery** + **autostart**.  
+This is still a sandboxed app — not root and not “complete access.” Details: `android/README.md`.
+
 ## Run the console
 
 Open `web/index.html` in a browser, or serve the folder:
