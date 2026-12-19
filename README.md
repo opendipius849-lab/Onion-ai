@@ -4,6 +4,9 @@ Rebuilt web console: **Talk** with Diva, **Play** Peel Protocol (catch gold, dod
 
 Live: https://opendipius849-lab.github.io/Onion-ai/
 
+**Night Circuit** (full city racer): https://opendipius849-lab.github.io/Onion-ai/race.html  
+Map, houses, trees, crowds, cars & bikes, gangs, police, day/night. WASD or on-screen pad.
+
 # Diva
 
 Diva is a Jarvis-style personal assistant: voice-first, calm, and useful.  

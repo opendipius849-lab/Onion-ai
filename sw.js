@@ -1,10 +1,13 @@
-const CACHE = "diva-os-2";
+const CACHE = "diva-os-3";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./diva.js",
   "./game.js",
+  "./race.html",
+  "./race.js",
+  "./race.css",
   "./manifest.json",
   "./diva-avatar.png",
   "./assets/hero.png",

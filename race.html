@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#050308" />
+  <title>Diva · Night Circuit</title>
+  <link rel="stylesheet" href="race.css" />
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div class="bar">
+    <a href="index.html">Diva</a>
+    <span>SPD <b id="speed">0</b></span>
+    <span>HEAT <b id="heat">0</b></span>
+    <span id="wanted">clear</span>
+    <span id="clock">--</span>
+  </div>
+  <div id="toast"></div>
+  <div class="gas">
+    <button type="button" id="gas">GAS</button>
+    <button type="button" id="brake">BRAKE</button>
+  </div>
+  <div class="pad" id="pad"><div class="knob" id="knob"></div></div>
+  <div id="menu">
+    <h1>NIGHT CIRCUIT</h1>
+    <p>Full city map: houses, trees, crowds, Crimson King gangs, Metro police. Day slides into night. Steer with the pad or WASD. Don’t cook the heat.</p>
+    <div>
+      <button type="button" id="startCar">Take the coupe</button>
+      <button type="button" id="startMoto">Take the bike</button>
+    </div>
+  </div>
+  <script src="race.js"></script>
+</body>
+</html>
