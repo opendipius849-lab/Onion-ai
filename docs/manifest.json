@@ -1,0 +1,9 @@
+{
+  "name": "Diva Onion OS",
+  "short_name": "Diva",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07040a",
+  "theme_color": "#07040a",
+  "icons": [{ "src": "diva-avatar.png", "sizes": "512x512", "type": "image/png" }]
+}
