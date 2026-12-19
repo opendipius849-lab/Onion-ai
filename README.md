@@ -1,3 +1,9 @@
+# Diva · Onion OS
+
+Rebuilt web console: **Talk** with Diva, **Play** Peel Protocol (catch gold, dodge rust).
+
+Live: https://opendipius849-lab.github.io/Onion-ai/
+
 # Diva
 
 Diva is a Jarvis-style personal assistant: voice-first, calm, and useful.  

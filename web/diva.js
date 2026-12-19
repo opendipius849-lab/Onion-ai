@@ -3,6 +3,15 @@ const form = document.getElementById("form");
 const input = document.getElementById("input");
 const micBtn = document.getElementById("micBtn");
 
+document.querySelectorAll("nav button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach((b) => b.classList.remove("on"));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.remove("on"));
+    btn.classList.add("on");
+    document.getElementById(btn.dataset.panel).classList.add("on");
+  });
+});
+
 function add(role, text) {
   const div = document.createElement("div");
   div.className = "msg " + role;
@@ -14,30 +23,24 @@ function add(role, text) {
 function speak(text) {
   if (!window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text);
-  u.rate = 1.02;
-  u.pitch = 1.05;
+  u.rate = 1;
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
 }
 
-function reply(userText) {
-  const t = userText.trim();
-  const lower = t.toLowerCase().replace(/^diva[, ]*/, "");
+function reply(raw) {
+  const t = raw.trim();
+  const q = t.toLowerCase().replace(/^diva[, ]*/, "");
   const now = new Date();
   let out;
-
-  if (!lower) out = "I'm here.";
-  else if (/hello|hi|hey/.test(lower)) out = "Online. How can I help?";
-  else if (/time/.test(lower)) out = "It is " + now.toLocaleTimeString() + ".";
-  else if (/date|day/.test(lower)) out = "Today is " + now.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" }) + ".";
-  else if (/who are you|your name/.test(lower)) out = "I am Diva, your personal assistant. Jarvis energy, my own name.";
-  else if (/itel|android|phone|access/.test(lower))
-    out = "I cannot take over an Itel A58 Lite from a web page. You would need an app you install, then grant mic, contacts, and other permissions yourself. Full disk or other apps' data needs root, which this project will not do.";
-  else if (/joke/.test(lower)) out = "I would open the pod bay doors. I don't have any.";
-  else if (/help|what can you/.test(lower))
-    out = "Ask the time, date, who I am, or notes about your phone. Voice: press Listen. On-device control is documented in the README — permissions, not exploits.";
-  else out = "Noted: “" + t + "”. When a model API is wired in, I'll reason further. For now I stay local and honest.";
-
+  if (!q) out = "Still here.";
+  else if (/hello|hi|hey/.test(q)) out = "Diva online. Talk, or open Play for Peel Protocol.";
+  else if (/time/.test(q)) out = "Local time " + now.toLocaleTimeString() + ".";
+  else if (/date|day/.test(q)) out = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) + ".";
+  else if (/game|play|peel/.test(q)) out = "Switch to Play. Catch gold cores, dodge rust. I keep score.";
+  else if (/who|name/.test(q)) out = "Diva. Onion OS. Not Jarvis — close enough in spirit.";
+  else if (/help/.test(q)) out = "Ask time, date, the game, or just talk. Mic if this browser allows it.";
+  else out = "Logged: “" + t + "”. I stay on this page — no silent hold on your Itel.";
   add("diva", out);
   speak(out);
 }
@@ -51,33 +54,28 @@ form.addEventListener("submit", (e) => {
   reply(t);
 });
 
-add("diva", "Diva online. Voice or type — I am listening.");
+add("diva", "Rebuilt. I am Diva. Talk here, or tap Play for Peel Protocol.");
 
 let rec;
 if ("webkitSpeechRecognition" in window || "SpeechRecognition" in window) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   rec = new SR();
-  rec.continuous = false;
-  rec.interimResults = false;
   rec.lang = "en-US";
   rec.onresult = (ev) => {
     const t = ev.results[0][0].transcript;
     add("you", t);
     reply(t);
   };
-  rec.onend = () => micBtn.classList.remove("live");
-  rec.onerror = () => micBtn.classList.remove("live");
-}
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 
 micBtn.addEventListener("click", () => {
   if (!rec) {
-    add("diva", "This browser has no speech recognition. Type instead.");
+    add("diva", "No speech engine in this browser. Type.");
     return;
   }
-  micBtn.classList.add("live");
   rec.start();
 });
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}

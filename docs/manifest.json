@@ -1,17 +1,9 @@
 {
-  "name": "Diva",
+  "name": "Diva Onion OS",
   "short_name": "Diva",
-  "description": "Personal assistant. Runs in the phone browser.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#05070c",
-  "theme_color": "#05070c",
-  "icons": [
-    {
-      "src": "diva-avatar.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#07040a",
+  "theme_color": "#07040a",
+  "icons": [{ "src": "diva-avatar.png", "sizes": "512x512", "type": "image/png" }]
 }
